@@ -30,7 +30,9 @@
         </svg>
             <PopupVideoViewer v-if="showVideoModal" :link='selectedLink' @closeModal="showVideoModal= false"/>
             <PopupErrorModal v-if="showErrorModal"  @closeModal="showErrorModal = false"/>
+              
     </div>
+     <p class="text-center">Version : {{ config.public.appVersion }}</p>
 </template>
 <script lang="ts" setup>
 import calendrier from '~/assets/images/calendrier_noel.jpg'
@@ -85,5 +87,6 @@ onMounted(async ()=>{
         boule.link = video?.url ?? ''
     })
 })
+  const config = useRuntimeConfig()
 
 </script>
