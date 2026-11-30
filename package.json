@@ -9,7 +9,7 @@
     "applymigrations": "npx prisma generate",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare && prisma generate"
   },
   "dependencies": {
     "@nuxt/icon": "^2.4.1",
