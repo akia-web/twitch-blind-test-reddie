@@ -1,0 +1,39 @@
+{
+  "name": "twitch-blind-test-reddie",
+  "version": "2.0.10",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "applymigrations": "npx prisma generate",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxt/icon": "^2.4.1",
+    "@pinia/nuxt": "^1.0.1",
+    "@prisma/adapter-pg": "^7.9.1",
+    "@prisma/client": "^7.9.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vuelidate/core": "^2.0.3",
+    "@vuelidate/validators": "^2.0.4",
+    "bcrypt": "^6.0.0",
+    "cloudinary": "^2.10.0",
+    "nodemailer": "^10.3.1",
+    "nuxt": "^4.7.0",
+    "pg": "^8.22.0",
+    "pinia": "^4.0.2",
+    "prisma": "^7.9.1",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.3",
+    "vue": "^3.5.45",
+    "vue-router": "^5.4.0"
+  },
+  "devDependencies": {
+    "@iconify-json/mdi-light": "^1.2.2",
+    "@types/bcrypt": "^6.0.0",
+    "@types/nodemailer": "^8.0.2"
+  }
+}

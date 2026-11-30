@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+    --footerHeight: 24px;
+    --deskNav: 44px;
+    --mobileNav: 48px;
+}
+
+@theme {
+    --color-card-color: #191E63;
+    --color-info-popup:#999ee2;
+    --color-gold: #FFE29B;
+    --color-light-grey: #e5e5ed;
+    --color-bg-site: #f9ebdb;
+    --color-primary-color: #906e9d;
+    --color-hover-primary-color:#64476f;
+}
+
+p, span, label, a, li, h3 {
+    font-family: "League Spartan", serif;
+}
+
+
+h1, h2 {
+    font-family: "Montserrat", sans-serif;
+    font-weight: bold;
+}
+
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #FFE29B transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #FFE29B;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #FFE29B;
+    background-clip: content-box;
+}
