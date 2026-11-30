@@ -1,0 +1,6 @@
+model ChristmasEvent {
+  id         Int      @id @default(autoincrement())
+  day    Int
+  url String
+
+}

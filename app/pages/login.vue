@@ -129,7 +129,12 @@ const register = async () => {
       toast.error(response)
     }else{
       toast.success('Connexion réussie')
+      if(auth.user?.role==='ADMIN' || auth.user?.role==='ARTISTE'){
+         navigateTo('/admin/events')
+      }else{
         navigateTo('/')
+      }
+      
     }
   }
 }

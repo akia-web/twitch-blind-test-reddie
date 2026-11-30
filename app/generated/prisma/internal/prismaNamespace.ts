@@ -397,6 +397,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
+  ChristmasEvent: 'ChristmasEvent',
   Session: 'Session',
   User: 'User'
 } as const
@@ -414,10 +415,84 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "session" | "user"
+    modelProps: "christmasEvent" | "session" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
+    ChristmasEvent: {
+      payload: Prisma.$ChristmasEventPayload<ExtArgs>
+      fields: Prisma.ChristmasEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChristmasEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChristmasEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChristmasEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChristmasEventPayload>
+        }
+        findFirst: {
+          args: Prisma.ChristmasEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChristmasEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChristmasEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChristmasEventPayload>
+        }
+        findMany: {
+          args: Prisma.ChristmasEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChristmasEventPayload>[]
+        }
+        create: {
+          args: Prisma.ChristmasEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChristmasEventPayload>
+        }
+        createMany: {
+          args: Prisma.ChristmasEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChristmasEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChristmasEventPayload>[]
+        }
+        delete: {
+          args: Prisma.ChristmasEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChristmasEventPayload>
+        }
+        update: {
+          args: Prisma.ChristmasEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChristmasEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChristmasEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChristmasEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChristmasEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChristmasEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChristmasEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChristmasEventPayload>
+        }
+        aggregate: {
+          args: Prisma.ChristmasEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChristmasEvent>
+        }
+        groupBy: {
+          args: Prisma.ChristmasEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChristmasEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChristmasEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChristmasEventCountAggregateOutputType> | number
+        }
+      }
+    }
     Session: {
       payload: Prisma.$SessionPayload<ExtArgs>
       fields: Prisma.SessionFieldRefs
@@ -605,6 +680,15 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const ChristmasEventScalarFieldEnum = {
+  id: 'id',
+  day: 'day',
+  url: 'url'
+} as const
+
+export type ChristmasEventScalarFieldEnum = (typeof ChristmasEventScalarFieldEnum)[keyof typeof ChristmasEventScalarFieldEnum]
+
+
 export const SessionScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -657,20 +741,6 @@ export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 /**
- * Reference to a field of type 'String'
- */
-export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
-    
-
-
-/**
- * Reference to a field of type 'String[]'
- */
-export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
-    
-
-
-/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -681,6 +751,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'String'
+ */
+export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
+    
+
+
+/**
+ * Reference to a field of type 'String[]'
+ */
+export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
     
 
 
@@ -876,6 +960,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
  */
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
+  christmasEvent?: Prisma.ChristmasEventOmit
   session?: Prisma.SessionOmit
   user?: Prisma.UserOmit
 }

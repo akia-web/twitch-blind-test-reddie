@@ -51,6 +51,7 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  ChristmasEvent: 'ChristmasEvent',
   Session: 'Session',
   User: 'User'
 } as const
@@ -69,6 +70,15 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const ChristmasEventScalarFieldEnum = {
+  id: 'id',
+  day: 'day',
+  url: 'url'
+} as const
+
+export type ChristmasEventScalarFieldEnum = (typeof ChristmasEventScalarFieldEnum)[keyof typeof ChristmasEventScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {
