@@ -5,20 +5,22 @@ export default defineEventHandler(async (event) => {
     const user = await getUserFromSession(event)
 
     const where: Prisma.ChristmasEventWhereInput = {}
-    const now = new Date()
-    console.log('Date serveur :', now.toISOString())
-    console.log('Heure UTC :', now.getUTCHours())
-    console.log('Heure locale serveur :', now.getHours())
-    console.log('Fuseau :', Intl.DateTimeFormat().resolvedOptions().timeZone)
+    const now = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Paris',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).format(new Date())
+
 
     if (!user || (user.role !== 'ADMIN' && user.role !== 'ARTISTE')) {
-        const startDate = new Date(2026, 11, 1)
-        const endDate = new Date(2027, 0, 1)
+        const startDate = '2026-12-01'
+        const endDate = '2027-01-01'
 
         if (now < startDate) {
             where.day = { lte: 0 }
         } else if (now < endDate) {
-            where.day = { lte: now.getDate() }
+            where.day = { lte: Number(now.slice(8, 10)) }
         }
     }
 
