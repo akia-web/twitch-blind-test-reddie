@@ -6,7 +6,10 @@ export default defineEventHandler(async (event) => {
 
     const where: Prisma.ChristmasEventWhereInput = {}
     const now = new Date()
-
+    console.log('Date serveur :', now.toISOString())
+    console.log('Heure UTC :', now.getUTCHours())
+    console.log('Heure locale serveur :', now.getHours())
+    console.log('Fuseau :', Intl.DateTimeFormat().resolvedOptions().timeZone)
 
     if (!user || (user.role !== 'ADMIN' && user.role !== 'ARTISTE')) {
         const startDate = new Date(2026, 11, 1)
