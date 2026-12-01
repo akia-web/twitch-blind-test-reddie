@@ -1,5 +1,5 @@
 <template>
-    <div class="flex justify-center">
+    <div class="flex justify-center items-end flex-wrap gap-2">
         <svg
             class="md:h-[90vh]"
             viewBox="0 0 1620 2160"
@@ -30,9 +30,19 @@
         </svg>
             <PopupVideoViewer v-if="showVideoModal" :link='selectedLink' @closeModal="showVideoModal= false"/>
             <PopupErrorModal v-if="showErrorModal"  @closeModal="showErrorModal = false"/>
-              
+
+            <div class="flex gap-2 items-center text-primary-color underline cursor-pointer hover:text-hover-primary-color">
+                <ClientOnly class="flex items-center">
+                    <Icon name="akar-icons:instagram-fill" />
+                </ClientOnly>
+                <p @click="openLink" class="cursor-pointer">
+                    Mayu
+                </p>
+            </div>
+  
+        
     </div>
-     <p class="text-center">Version : {{ config.public.appVersion }}</p>
+     <p class="text-center mt-3 self-end">Version : {{ config.public.appVersion }}</p>
 </template>
 <script lang="ts" setup>
 import calendrier from '~/assets/images/calendrier_noel.jpg'
@@ -76,6 +86,11 @@ const openVideoModal = (link?:string) => {
     }else{
         showErrorModal.value = true
     }
+
+}
+
+const openLink= () =>{
+     window.open('https://www.instagram.com/mayuniverses/', '_blank')
 
 }
 
